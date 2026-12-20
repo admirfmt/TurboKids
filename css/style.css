@@ -1,0 +1,42 @@
+:root {
+  --game-aspect: 7/4;
+  --page-bg: #12101a;
+  --canvas-bg: #000;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--page-bg);
+  overflow: hidden;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+game {
+  width: min(100vw, calc(100vh * 7 / 4));
+  height: auto;
+  aspect-ratio: var(--game-aspect);
+  background: var(--canvas-bg);
+  image-rendering: auto;
+  display: block;
+  outline: none;
+}
+
+.game--pointer {
+  cursor: pointer;
+}
