@@ -7,6 +7,8 @@ export const COLORS = Object.freeze({
   shield: "#4de148",
   jump: "#e8bbfd",
   snow: "#cee9ff",
+  trap: "#baf131",
+  exchange: "#ff9933",
 });
 
 export const POWERUP = Object.freeze({
