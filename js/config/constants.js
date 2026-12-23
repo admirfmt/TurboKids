@@ -9,6 +9,8 @@ export const COLORS = Object.freeze({
   snow: "#cee9ff",
   trap: "#baf131",
   exchange: "#ff9933",
+  blueDark: "#346897",
+  blueLight: "#3f7daf",
 });
 
 export const POWERUP = Object.freeze({
