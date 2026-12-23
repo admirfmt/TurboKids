@@ -1,4 +1,4 @@
-import { COLORS, POWERUP } from "../config/constants";
+import { COLORS, POWERUP } from "../config/constants.js";
 
 export const UPGRADE = Object.freeze({
   SNOWBALL_QUANTITY: 0,

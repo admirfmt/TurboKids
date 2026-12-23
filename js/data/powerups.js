@@ -1,4 +1,4 @@
-import { POWERUP } from "../config/constants";
+import { POWERUP } from "../config/constants.js";
 
 export const POWERUPS_INFO = Object.freeze([
   // TODO: add images
