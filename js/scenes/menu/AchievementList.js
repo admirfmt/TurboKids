@@ -1,4 +1,5 @@
 import { COLORS } from "../../config/constants.js";
+import { input } from "../../core/Input.js";
 import { renderer } from "../../core/Renderer.js";
 import { ACHIEVEMENTS_COUNT, ACHIEVEMENTS_INFO } from "../../data/achievements.js";
 import { achievements } from "../../systems/AchievementManager.js";
@@ -9,7 +10,7 @@ export class AchievementList {
   constructor({ x, y, width, height, columns }) {
     Object.assign(this, { x, y, width, height, columns });
     this.scroll = 0;
-    this.rowsPerColumn = Math.cell(ACHIEVEMENTS_COUNT / columns);
+    this.rowsPerColumn = Math.ceil(ACHIEVEMENTS_COUNT / columns);
     this.maxScroll = Math.max(0, this.rowsPerColumn * ROW_HEIGHT - height);
   }
 

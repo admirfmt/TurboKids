@@ -5,7 +5,7 @@ import { achievements } from "../../../systems/AchievementManager.js";
 import { AchievementList } from "../AchievementList.js";
 import { MenuWindow } from "../MenuWindow.js";
 
-export class AchievementsWindows extends MenuWindow {
+export class AchievementsWindow extends MenuWindow {
   static background = "ImgWinAchievements";
 
   constructor(menu) {

@@ -39,6 +39,52 @@ export class AudioManager {
     this.play(Math.random() < 0.5 ? "SndShoot1" : "SndShoot2");
   }
 
+  playMenuMusic() {
+    this.menuTrackToggle = !this.menuTrackToggle;
+    this.#playMusic(
+      this.menuTrackToggle ? "SndMusicMenu2" : "SndMusicMenu1",
+      this.menuTrackToggle ? 0.5 : 0.6,
+    );
+  }
+
+  pauseMusic() {
+    this.music?.pause();
+  }
+
+  resumeMusic() {
+    if (this.music && this.musicOn && this.unlocked)
+      this.music.play().catch(() => { });
+  }
+
+  toogleMusic() {
+    this.musicOn = !this.musicOn;
+    if (this.musicOn)
+      this.resumeMusic();
+    else this.pauseMusic();
+  }
+
+  toogleSound() {
+    this.soundOn = !this.soundOn;
+    if (!this.ambient)
+      return;
+    if (this.soundOn)
+      this.ambient.play().catch(() => { });
+    else this.ambient.pause();
+  }
+
+  startAmbient() {
+    const track = assets.sound('SndAmbient');
+    if (!track)
+      return;
+    if (!this.ambient) {
+      this.ambient = track;
+      track.loop = true;
+      track.volume = 0.5;
+    }
+    if (this.soundOn && this.unlocked)
+      track.play().catch(() => { });
+  }
+
   #resolve(name) {
     if (name === "SndVoiceStart")
       return ["SndVoiceStart", "SndVoiceStart2", "SndVoiceStart2"][this.#resolve.startVoiceIndex++ % 3];
@@ -48,6 +94,22 @@ export class AudioManager {
     const first = this.alternateToggle[name] ?? true;
     this.alternateToggle[name] = !first;
     return first ? name : alt;
+  }
+
+  #playMusic(name, volume) {
+    this.music?.pause();
+    this.fadeState = null;
+    const track = assets.sound(name);
+    if (!track)
+      return;
+    track.loop = true;
+    track.volume = volume;
+    try {
+      track.currentTime = 0;
+    } catch { }
+    this.music = track;
+    if (this.musicOn && this.unlocked)
+      track.play().catch(() => { });
   }
 }
 
