@@ -85,6 +85,19 @@ export class AudioManager {
       track.play().catch(() => { });
   }
 
+  update(dt) {
+    if (!this.fadeState)
+      return;
+    const f = this.fadeState;
+    f.t += dt;
+    const k = Math.min(1, f.t / f.duration);
+    f.track.volume = Math.max(f.from * (1 - k));
+    if (k >= 1) {
+      f.track.pause();
+      this.fadeState = null;
+    }
+  }
+
   #resolve(name) {
     if (name === "SndVoiceStart")
       return ["SndVoiceStart", "SndVoiceStart2", "SndVoiceStart2"][this.#resolve.startVoiceIndex++ % 3];
