@@ -24,10 +24,15 @@ export class Ui {
   endFrame() {
     this.lastHot = this.hot;
   }
+
   isHover(x, y, w, h) {
     const { mouse } = input;
     return (this.enabled && mouse.x >= x && mouse.x < x + w && mouse.y >= y && mouse.y < y + h);
 
+  }
+
+  setToolTip(text, x, y) {
+    this.tip = { text, x, y };
   }
 
   imageButton(key, x, y, { alpha = 1, tip } = {}) {

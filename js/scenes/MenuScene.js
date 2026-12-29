@@ -11,9 +11,11 @@ import { MainWindow } from "./menu/windows/MainWindow.js";
 import { input } from "../core/Input.js";
 import { renderer } from "../core/Renderer.js";
 import { ui } from "../core/Ui.js";
+import { CreditsWindow } from "./menu/windows/CreditsWindow.js";
 
 const WINDOWS = {
   achievements: AchievementsWindow,
+  credits: CreditsWindow,
   introCredits: IntroCreditsWindow,
   introStory: IntroStoryWindow,
   main: MainWindow
