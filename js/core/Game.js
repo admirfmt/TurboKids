@@ -74,7 +74,7 @@ export class Game {
     ui.enabled = !screenFx.isFading;
     this.scene.draw();
     ui.drawTooltip();
-    screenFx.draw();
+    screenFx.draw(ctx);
     ui.endFrame();
     this.canvas.classList.toggle("game--pointer", ui.pointerCursor);
     input.endFrame();

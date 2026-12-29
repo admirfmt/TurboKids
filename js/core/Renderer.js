@@ -13,7 +13,7 @@ export class Renderer {
   }
 
   image(key, x, y, alpha = 1) {
-    const image = assets.image(key);
+    const img = assets.image(key);
     if (!img)
       return;
     const { ctx } = this;

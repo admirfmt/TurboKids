@@ -19,16 +19,16 @@ export class AssetLoader {
       MANIFEST.img.forEach((key) => {
         const image = new Image();
         image.onload = image.onerror = tick;
-        image.src = 'assets/img/${key}.png';
+        image.src = `assets/img/${key}.png`;
         this.images[key] = image;
       });
-      ["Tondu, TimKid"].forEach((family) =>
+      ["Tondu", "TimKid"].forEach((family) =>
         this.#loadFont(family).then(tick),
       );
       MANIFEST.snd.forEach((key) => {
         const audio = new Audio();
         audio.preload = "auto";
-        audio.src = 'assets/snd/${key}.mp3';
+        audio.src = `assets/snd/${key}.mp3`;
         this.sounds[key] = audio;
       });
     });

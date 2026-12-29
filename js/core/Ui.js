@@ -2,6 +2,7 @@ import { assets } from "./AssetLoader.js";
 import { renderer } from "./Renderer.js";
 import { audio } from "./AudioManager.js";
 import { input } from "./Input.js";
+import { COLORS } from "../config/constants.js";
 
 const { ctx } = renderer;
 
@@ -45,6 +46,20 @@ export class Ui {
         this.setToolTip(tip, x, y);
     }
     ctx.globalAlpha = previous;
+    return hover && this.#consumeClick();
+  }
+
+  textButton(label, x, y, scale = 1) {
+    const hover = this.isHover(x, y, 170 * scale, 40 * scale);
+    renderer.text(label, x, y + 3 * scale,
+      {
+        size: 22 * scale,
+        glow: hover ? COLORS.yellowHover : COLORS.violet,
+        glowWidth: 8 * scale
+      }
+    );
+    if (hover)
+      this.#markHot(`t${label}${x}${y}`);
     return hover && this.#consumeClick();
   }
 

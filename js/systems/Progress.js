@@ -1,6 +1,6 @@
 import { POWERUP } from "../config/constants.js";
 import { saveStore } from "../core/SaveStore.js";
-import { LEVELS_COUNT } from "../data/levels.js";
+import { LEVELS, LEVELS_COUNT } from "../data/levels.js";
 import { UPGRADES_INFO } from "../data/upgrades.js";
 import { achievements } from "./AchievementManager.js";
 
@@ -18,6 +18,7 @@ export class Progress {
     this.upgrades = saveStore.get("upg", Array(UPGRADES_INFO.length).fill(0),);
     this.powerupStates = saveStore.get("pw", Array(POWERUP.COUNT).fill("locked"),);
     achievements.load();
+
     if (this.levelStates[0] === "locked") {
       this.championshipComplete = false;
       this.unlockLevel(0);
@@ -50,6 +51,20 @@ export class Progress {
       achievements.states.fill("off");
       this.load();
     }
+  }
+
+  unlockLevel(index) {
+    if (this.levelStates[index] !== "locked")
+      return;
+    this.levelStates[index] = "new";
+    this.newestLevel = index;
+    this.currentLevel = index;
+    saveStore.set("lvState", this.levelStates);
+    for (const powerup of LEVELS[index].unlocks ?? []) {
+      if (this.powerupStates[powerup] === "locked")
+        this.powerupStates[powerup] = "unlocked";
+    }
+    saveStore.set("pw", this.powerupStates);
   }
 }
 

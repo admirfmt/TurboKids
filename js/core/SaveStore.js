@@ -13,7 +13,7 @@ export class SaveStore {
   }
 
   get(name, def) {
-    return this.data[anme] !== undefined ? this.data[name] : def;
+    return this.data[name] !== undefined ? this.data[name] : def;
   }
 
   set(name, val) {

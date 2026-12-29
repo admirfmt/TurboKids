@@ -68,6 +68,10 @@ export class Input {
     return had;
   }
 
+  hasActivity() {
+    return this.mouse.clicked || this.pressed.size > 0;
+  }
+
   endFrame() {
     this.pressed.clear();
     this.mouse.clicked = false;

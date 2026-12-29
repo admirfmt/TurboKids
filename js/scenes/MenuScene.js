@@ -6,13 +6,31 @@ import { progress } from "../systems/Progress.js";
 import { tweens } from "../core/TweenManager.js";
 import { screenFx } from "../core/ScreenEffects.js";
 import { IntroCreditsWindow } from "./menu/windows/IntroCreditsWindow.js";
+import { IntroStoryWindow } from "./menu/windows/IntroStoryWindow.js";
+import { MainWindow } from "./menu/windows/MainWindow.js";
+import { input } from "../core/Input.js";
+import { renderer } from "../core/Renderer.js";
+import { ui } from "../core/Ui.js";
 
 const WINDOWS = {
   achievements: AchievementsWindow,
-  introCredits: IntroCreditsWindow
+  introCredits: IntroCreditsWindow,
+  introStory: IntroStoryWindow,
+  main: MainWindow
 };
 
+const SNOW_LAYERS = [
+  ['ImgSnowMenu1', -20, 40],
+  ['ImgSnowMenu2', -14, 55],
+  ['ImgSnowMenu3', -14, 22],
+  ['ImgSnowMenu4', -7, 28],
+  ['ImgSnowMenu5', -14, 14],
+  ['ImgSnowMenu5', 7, 7]
+];
+
 const FADE_TIME = 0.3;
+const INTRO_CREDITS_TIME = 3;
+const INTRO_TOTAL_TIME = 8;
 
 export class MenuScene extends Scene {
   constructor(game, { screen = 'main', result = null } = {}) {
@@ -49,5 +67,68 @@ export class MenuScene extends Scene {
     this.activeKey = key;
     Object.keys(this.alphas).forEach((k) => tweens.to(this.alphas, { [k]: k === key ? 1 : 0 }, FADE_TIME));
     this.windows[key].onShow();
+  }
+
+  update(dt) {
+    this.time += dt;
+    if (this.isIntro) {
+      this.#updateIntro(dt);
+      return;
+    }
+    if (screenFx.isFading)
+      return;
+    if (input.wasPressed('KeyM')) {
+      audio.play('SndMouseClick');
+      audio.toogleMusic();
+    }
+    if (input.wasPressed('KeyX', 'Space')) {
+      audio.play('SndMouseClick');
+      this.windows[this.activeKey].onConfirm();
+    }
+  }
+
+  #updateIntro(dt) {
+    this.introTime += dt;
+    if (this.activeKey === 'introCredits' && this.introTime > INTRO_CREDITS_TIME) {
+      screenFx.flash(0.4);
+      audio.play('SndPhoto');
+      this.show('introStory');
+    } else if (this.activeKey === 'introStory' && this.introTime > INTRO_TOTAL_TIME)
+      this.#endIntro();
+    if ((input.consumeClick() || input.wasPressed('KeyX', 'Space')) && this.introTime > 0.5)
+      this.#endIntro();
+  }
+
+  #endIntro() {
+    this.isIntro = false;
+    screenFx.flash(0.4);
+    audio.play('SndPhoto');
+    audio.playMenuMusic();
+    audio.play('SndVoiceMenu');
+    this.show('main');
+  }
+
+  draw() {
+    renderer.image('MenuState_ImgBackgroundMenu', 0, 0);
+    const t = this.time;
+    for (const [image, vx, vy] of SNOW_LAYERS)
+      renderer.tileXY(`MenuState_${image}`, vx * t, vy * t);
+    renderer.tileX(`PlayState_ImgPanoramaShadow`, -t * 14);
+
+    const { ctx } = renderer;
+    for (const [key, window] of Object.entries(this.windows)) {
+      const alpha = this.alphas[key];
+      if (alpha < 0.01)
+        continue;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ui.enabled = key === this.activeKey && !screenFx.isFading && !this.isIntro;
+      renderer.image(`MenuState_${window.constructor.background}`, 0, 0);
+      window.draw();
+      ctx.restore();
+    }
+    ui.enabled = !screenFx.isFading;
+    if (!this.isIntro)
+      this.options.draw();
   }
 }

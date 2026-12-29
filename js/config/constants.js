@@ -11,6 +11,8 @@ export const COLORS = Object.freeze({
   exchange: "#ff9933",
   blueDark: "#346897",
   blueLight: "#3f7daf",
+  yellowHover: "#ffd493",
+  violet: "#4d365c",
 });
 
 export const POWERUP = Object.freeze({
@@ -42,4 +44,16 @@ export const JUMP_STATE = Object.freeze({
   FIRST: 1,
   DOUBLE: 2,
   POWERUP: 3,
+});
+
+export const PHYSICS = Object.freeze({
+  GRAVITY: 420,
+  MAX_FALL_SPEED: 300,
+  DRAG_X: 50,
+  METERS_PER_PIXEL: 0.07,
+  SPEED_NORMAL: 220,
+  SPEED_FROZEN: 60,
+  JUMP_FIRST: 220,
+  JUMP_DOUBLE: 200,
+  JUMP_POWERUP: 400,
 });
