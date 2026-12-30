@@ -18,6 +18,14 @@ export class LevelsWindow extends MenuWindow {
     this.#drawButtons();
   }
 
+  onConfirm() {
+    if (progress.championshipComplete)
+      this.menu.show('marathon');
+    else if (progress.currentLevel === 0)
+      this.menu.show('tutorial');
+    else this.menu.startGame('championship');
+  }
+
   #drawStageIcons() {
     LEVELS.forEach((level, i) => {
       const { x, y } = level.iconPosition;
@@ -71,7 +79,7 @@ export class LevelsWindow extends MenuWindow {
   }
 
   #drawPowerupRow() {
-    const fresh = LEVELS[progress.newestLevel]?.unlocks ?? [];
+    const fresh = LEVELS[progress.newestLevel]?.powerupToUnlock ?? [];
     for (let kind = 1; kind < POWERUP.COUNT - 1; kind++) {
       const x = 309 + 34 * (kind - 1);
       const y = 306;

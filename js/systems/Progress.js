@@ -53,6 +53,18 @@ export class Progress {
     }
   }
 
+  buyUpgrade(row) {
+    const info = UPGRADES_INFO[row];
+    const next = this.upgrades[row] + 1;
+    if (next >= info.levelMax || this.coins < info.price[next])
+      return false;
+    this.coins -= info.price[next];
+    this.upgrades[row] = next;
+    saveStore.set("champ", this.coins);
+    saveStore.set("upg", this.upgrades);
+    return true;
+  }
+
   unlockLevel(index) {
     if (this.levelStates[index] !== "locked")
       return;
@@ -60,7 +72,7 @@ export class Progress {
     this.newestLevel = index;
     this.currentLevel = index;
     saveStore.set("lvState", this.levelStates);
-    for (const powerup of LEVELS[index].unlocks ?? []) {
+    for (const powerup of LEVELS[index].powerupToUnlock ?? []) {
       if (this.powerupStates[powerup] === "locked")
         this.powerupStates[powerup] = "unlocked";
     }

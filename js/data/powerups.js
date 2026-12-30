@@ -4,32 +4,32 @@ export const POWERUPS_INFO = Object.freeze([
   // TODO: add images
   { image: null, description: null, score: 30 },
   {
-    image: null,
+    image: "Powerup_ImgPowerupBulletSnowball",
     description: "Freeze Gun",
     score: 25,
   },
   {
-    image: null,
+    image: "Powerup_ImgPowerupSpeed",
     description: "Speed Boost",
     score: 50,
   },
   {
-    image: null,
+    image: "Powerup_ImgPowerupJump",
     description: "Mega Jump",
     score: 100,
   },
   {
-    image: null,
+    image: "Powerup_ImgPowerupBulletExchange",
     description: "Exchange Rocket",
     score: 200,
   },
   {
-    image: null,
+    image: "Powerup_ImgPowerupShield",
     description: "Shield",
     score: 100,
   },
   {
-    image: null,
+    image: "Powerup_ImgPowerupBulletTrap",
     description: "Roots Trap",
     score: 300,
   },

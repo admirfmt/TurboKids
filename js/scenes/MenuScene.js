@@ -15,6 +15,7 @@ import { CreditsWindow } from "./menu/windows/CreditsWindow.js";
 import { StoryWindow } from "./menu/windows/StoryWindow.js";
 import { LevelsWindow } from "./menu/windows/LevelsWindow.js";
 import { MarathonWindow } from "./menu/windows/MarathonWindow.js";
+import { UpgradesWindow } from "./menu/windows/UpgradesWindow.js";
 
 const WINDOWS = {
   achievements: AchievementsWindow,
@@ -24,7 +25,8 @@ const WINDOWS = {
   levels: LevelsWindow,
   main: MainWindow,
   marathon: MarathonWindow,
-  story: StoryWindow
+  story: StoryWindow,
+  upgrades: UpgradesWindow
 };
 
 const SNOW_LAYERS = [
