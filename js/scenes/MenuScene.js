@@ -12,13 +12,17 @@ import { input } from "../core/Input.js";
 import { renderer } from "../core/Renderer.js";
 import { ui } from "../core/Ui.js";
 import { CreditsWindow } from "./menu/windows/CreditsWindow.js";
+import { StoryWindow } from "./menu/windows/StoryWindow.js";
+import { LevelsWindow } from "./menu/windows/LevelsWindow.js";
 
 const WINDOWS = {
   achievements: AchievementsWindow,
   credits: CreditsWindow,
   introCredits: IntroCreditsWindow,
   introStory: IntroStoryWindow,
-  main: MainWindow
+  levels: LevelsWindow,
+  main: MainWindow,
+  story: StoryWindow
 };
 
 const SNOW_LAYERS = [
@@ -69,6 +73,11 @@ export class MenuScene extends Scene {
     this.activeKey = key;
     Object.keys(this.alphas).forEach((k) => tweens.to(this.alphas, { [k]: k === key ? 1 : 0 }, FADE_TIME));
     this.windows[key].onShow();
+  }
+
+  showAchievements(returnTo) {
+    this.achievementsReturn = returnTo;
+    this.show('achievements');
   }
 
   update(dt) {

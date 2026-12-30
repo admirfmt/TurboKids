@@ -1,5 +1,6 @@
 import { COLORS } from "../../../config/constants.js";
 import { renderer } from "../../../core/Renderer.js";
+import { ui } from "../../../core/Ui.js";
 import { ACHIEVEMENTS_COUNT } from "../../../data/achievements.js";
 import { achievements } from "../../../systems/AchievementManager.js";
 import { AchievementList } from "../AchievementList.js";

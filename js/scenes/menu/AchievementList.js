@@ -41,7 +41,7 @@ export class AchievementList {
     ctx.rect(this.x, this.y, this.width + 14, this.height);
     ctx.clip();
     ACHIEVEMENTS_INFO.forEach((info, i) => {
-      const cx = this.x + Math.floore(i / this.rowsPerColumn) * columnWidth;
+      const cx = this.x + Math.floor(i / this.rowsPerColumn) * columnWidth;
       const cy = this.y + (i % this.rowsPerColumn) * ROW_HEIGHT - this.scroll;
       const on = achievements.isUnlocked(i);
       renderer.image(on ? "Achievement_ImgAchIconEnabled" : "Achievement_ImgAchIconDisabled", cx, cy + 2);

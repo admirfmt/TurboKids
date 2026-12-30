@@ -57,3 +57,15 @@ export const PHYSICS = Object.freeze({
   JUMP_DOUBLE: 200,
   JUMP_POWERUP: 400,
 });
+
+export const RACE = Object.freeze({
+  Y_START: 250,
+  Y_MIN: 120,
+  Y_MAX: 280,
+  TOTAL_CHARACTERS: 8,
+  TOTAL_BOTS: 7,
+  MAX_PICKUPS: 45,
+  CAMERA_LEFT: 150,
+  MARATHON_PLAYERS: 50,
+  MARATHON_UNLOCK_LEVELS: 5,
+});

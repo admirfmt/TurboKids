@@ -54,6 +54,15 @@ export class Ui {
     return hover && this.#consumeClick();
   }
 
+  image(key, x, y, tip, alpha = 1) {
+    const img = assets.image(key);
+    if (!img)
+      return;
+    renderer.image(key, x, y, alpha);
+    if (tip && this.isHover(x, y, img.width, img.height))
+      this.setToolTip(tip, x, y);
+  }
+
   textButton(label, x, y, scale = 1) {
     const hover = this.isHover(x, y, 170 * scale, 40 * scale);
     renderer.text(label, x, y + 3 * scale,

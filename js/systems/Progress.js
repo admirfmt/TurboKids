@@ -66,6 +66,10 @@ export class Progress {
     }
     saveStore.set("pw", this.powerupStates);
   }
+
+  isPowerupUnlocked(powerup) {
+    return this.powerupStates[powerup] === 'unlocked';
+  }
 }
 
 export const progress = new Progress();
