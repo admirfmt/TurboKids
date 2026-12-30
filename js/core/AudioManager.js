@@ -47,6 +47,21 @@ export class AudioManager {
     );
   }
 
+  playGameMusic() {
+    this.gameTrackToggle = !this.gameTrackToggle;
+    this.#playMusic(this.gameTrackToggle ? "SndMusicGame2" : "SndMusicGame1", 0.6);
+  }
+
+  fadeOutMusic(seconds) {
+    if (this.music)
+      this.fadeState = {
+        t: 0,
+        duration: seconds,
+        from: this.music.volume,
+        track: this.music
+      };
+  }
+
   pauseMusic() {
     this.music?.pause();
   }

@@ -14,6 +14,7 @@ import { ui } from "../core/Ui.js";
 import { CreditsWindow } from "./menu/windows/CreditsWindow.js";
 import { StoryWindow } from "./menu/windows/StoryWindow.js";
 import { LevelsWindow } from "./menu/windows/LevelsWindow.js";
+import { MarathonWindow } from "./menu/windows/MarathonWindow.js";
 
 const WINDOWS = {
   achievements: AchievementsWindow,
@@ -22,6 +23,7 @@ const WINDOWS = {
   introStory: IntroStoryWindow,
   levels: LevelsWindow,
   main: MainWindow,
+  marathon: MarathonWindow,
   story: StoryWindow
 };
 
@@ -78,6 +80,12 @@ export class MenuScene extends Scene {
   showAchievements(returnTo) {
     this.achievementsReturn = returnTo;
     this.show('achievements');
+  }
+
+  startGame(mode) {
+    audio.play('SndVoiceStart');
+    audio.fadeOutMusic(0.8);
+    screenFx.fade(0.8, () => this.game.change('play', { mode }));
   }
 
   update(dt) {
